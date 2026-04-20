@@ -144,3 +144,22 @@ button{
 .register-link p a:hover {
     text-decoration: underline;
 }
+
+.google-btn {
+    display: block;
+    text-align: center;
+    margin-top: 10px;
+    padding: 10px;
+    background: #fff;
+    color: #000;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: .3s;
+}
+
+.google-btn:hover {
+    background: #0ef;
+    color: #000;
+    box-shadow: 0 0 10px #0ef;
+}

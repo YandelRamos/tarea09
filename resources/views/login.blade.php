@@ -12,30 +12,82 @@
 <body>
 
     <div class="wrapper">
-        <form action="">
+      <form method="POST" action="/login">
+            @csrf
+
             <h2>Login</h2>
+
             <div class="input-box">
                 <span class="icon"></span>
-                <input type="text" placeholder="Username"
-                required>
+                <input type="email" name="email" placeholder="Correo" required>
             </div>
+
             <div class="input-box">
                 <span class="icon">
                     <ion-icon name="lock-closed"></ion-icon>
                 </span>
-                <input type="password"
-                placeholder="Password" required>
+                <input type="password" name="password" placeholder="Contraseña" required>
             </div>
+
             <div class="forgot-pass">
-                <a href="#">Forgot Password?</a>
+                <a href="#">¿Olvidaste tu contraseña?</a>
             </div>
-            <button type="submit">Login</button>
+
+            <button type="submit">Iniciar sesión</button>
+
+            <!-- GOOGLE -->
+            <a href="/auth/google" class="google-btn">
+                Ingresar con Google
+            </a>
+
             <div class="register-link">
-                <p>Don't have an account? <a
-                href="#">Register</a></p>
+                <p>¿No tienes cuenta? 
+                    <a href="#" onclick="mostrarRegistro()">Regístrate</a>
+                </p>
             </div>
+
         </form>
+
+        <form method="POST" action="/register" id="registroForm" style="display:none;">
+            @csrf
+
+            <h2>Registro</h2>
+
+            <div class="input-box">
+                <input type="text" name="name" placeholder="Nombre" required>
+            </div>
+
+            <div class="input-box">
+                <input type="email" name="email" placeholder="Correo" required>
+            </div>
+
+            <div class="input-box">
+                <input type="password" name="password" placeholder="Contraseña" required>
+            </div>
+
+            <button type="submit">Registrarse</button>
+
+            <div class="register-link">
+                <p>¿Ya tienes cuenta? 
+                    <a href="#" onclick="mostrarLogin()">Inicia sesión</a>
+                </p>
+            </div>
+
+        </form>
+
     </div>
+
+    <script>
+        function mostrarRegistro() {
+            document.querySelector("form").style.display = "none";
+            document.getElementById("registroForm").style.display = "block";
+        }
+
+        function mostrarLogin() {
+            document.querySelector("form").style.display = "block";
+            document.getElementById("registroForm").style.display = "none";
+        }
+    </script>
        
     <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
     <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
